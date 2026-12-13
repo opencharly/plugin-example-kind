@@ -21,16 +21,15 @@ import (
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
-const calver = "2026.181.0001"
-
 // NewProvider returns the examplekind provider.
 func NewProvider() pb.ProviderServer { return &provider{} }
 
 // NewMeta ships the kind's capability (Class "kind", word "examplekind") + its
 // self-contained CUE schema via sdk.NewMeta → BuildCapabilities, over the SAME Describe
-// channel a compiled-in kind uses.
+// channel a compiled-in kind uses. The release identity Describe serves is the one the
+// build injects (D-PLUG-3), never a literal of this package.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta(calver,
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "kind", Word: "examplekind", InputDef: "#ExamplekindInput", Validates: true}},
 		schemaFS)
 }
